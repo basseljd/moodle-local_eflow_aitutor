@@ -41,14 +41,6 @@ $functions = [
         'capabilities'  => 'local/eflow_aitutor:view',
         'ajax'          => true,
     ],
-    'local_eflow_aitutor_upload_image' => [
-        'classname'     => 'local_eflow_aitutor\external\upload_image',
-        'methodname'    => 'execute',
-        'description'   => 'Uploads an image with a message to the AI tutor',
-        'type'          => 'write',
-        'capabilities'  => 'local/eflow_aitutor:view',
-        'ajax'          => true,
-    ],
 ];
 
 $services = [
@@ -56,7 +48,6 @@ $services = [
         'functions' => [
             'local_eflow_aitutor_send_message',
             'local_eflow_aitutor_check_responses',
-            'local_eflow_aitutor_upload_image',
             'core_enrol_get_users_courses'
         ],
         'restrictedusers' => 0,

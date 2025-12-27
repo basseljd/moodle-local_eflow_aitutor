@@ -81,7 +81,6 @@ This allows the iframe content to be aware of the Moodle context in which it's b
 
 - `classes/external/send_message.php`: Sends messages to the API
 - `classes/external/check_responses.php`: Checks for new responses
-- `classes/external/upload_image.php`: Handles image uploads to the API
 - `lib.php`: Contains utility functions including API authentication
 
 ## License
