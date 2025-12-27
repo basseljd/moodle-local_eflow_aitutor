@@ -364,6 +364,20 @@ function($, Ajax, Notification, Str, ApiPoller) {
                         return;
                     }
 
+                    // For user messages, update existing message with ID instead of appending duplicate
+                    if (response.is_user) {
+                        var existingUserMsg = messagesContainer.find('li.self:not([id])').last();
+                        if (existingUserMsg.length > 0) {
+                            // Check if message content matches
+                            var existingContent = existingUserMsg.html().replace(/<[^>]*>/g, '').trim();
+                            var responseContent = (response.message || '').replace(/<[^>]*>/g, '').trim();
+                            if (existingContent === responseContent) {
+                                existingUserMsg.attr('id', response.id);
+                                return;
+                            }
+                        }
+                    }
+
                     // Check if it's a user message or bot message
                     var messageClass = response.is_user ? 'self' : 'other';
                     var messageContent = response.message;

@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2025052402;
+$plugin->version = 2025122701;
 $plugin->requires = 2022112800; // Requires Moodle 4.1 LTS
 $plugin->component = 'local_eflow_aitutor';
-$plugin->release = '1.1.8 (Added Privacy API implementation)';
+$plugin->release = '1.2.0 (Marketplace submission)';
 $plugin->maturity = MATURITY_STABLE;
