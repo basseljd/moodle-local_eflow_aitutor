@@ -308,6 +308,24 @@ function($, Ajax, Notification, Str, ApiPoller) {
             }
 
             /**
+             * Generate appropriate HTML for media based on file type
+             * @param {string} mediaUrl - The media URL
+             * @returns {string} HTML for displaying the media
+             */
+            function getMediaHtml(mediaUrl) {
+                var videoExtensions = ['.mp4', '.webm', '.mov', '.ogg'];
+                var isVideo = videoExtensions.some(function(ext) {
+                    return mediaUrl.toLowerCase().endsWith(ext);
+                });
+
+                if (isVideo) {
+                    return '<div class="media-container"><video src="' + mediaUrl + '" controls class="chat-media"></video></div>';
+                } else {
+                    return '<div class="media-container"><img src="' + mediaUrl + '" alt="Media" class="chat-media" onerror="this.style.display=\'none\'"></div>';
+                }
+            }
+
+            /**
              * Handle new responses from the API poller
              *
              * @param {Array} responses Array of new responses
@@ -358,8 +376,8 @@ function($, Ajax, Notification, Str, ApiPoller) {
                             console.log('Updated media URL:', mediaUrl);
                         }
 
-                        // Add image element to message content
-                        messageContent += '<div class="media-container"><img src="' + mediaUrl + '" alt="Media" class="chat-media" onerror="console.error(\'Failed to load image: ' + mediaUrl + '\')"></div>';
+                        // Add media element to message content (video or image based on file type)
+                        messageContent += getMediaHtml(mediaUrl);
                     }
 
                     messagesContainer.append([
@@ -570,7 +588,7 @@ function($, Ajax, Notification, Str, ApiPoller) {
                     }
                 }])[0].then(function(response) {
                     try {
-                        // Check if we have a successful response with a message
+                        // Check if we have a successful response
                         if (response.status) {
                             // Hide the loader since we have a valid response
                             hideMessageLoader();
@@ -594,7 +612,8 @@ function($, Ajax, Notification, Str, ApiPoller) {
                                             console.log('Updated media URL:', mediaUrl);
                                         }
 
-                                        messageContent += '<div class="media-container"><img src="' + mediaUrl + '" alt="' + strings.mediaAlt + '" class="chat-media" onerror="console.error(\'Failed to load image: ' + mediaUrl + '\')"></div>';
+                                        // Add media element (video or image based on file type)
+                                        messageContent += getMediaHtml(mediaUrl);
                                     } else {
                                         console.log('No media in response or media is empty');
                                     }
@@ -605,16 +624,19 @@ function($, Ajax, Notification, Str, ApiPoller) {
                                 console.log('No response.data available');
                             }
 
-                            messagesContainer.append([
-                                '<li class="other">',
-                                messageContent,
-                                '</li>'
-                            ].join(''));
+                            // Only append if messageContent is not empty (has text or media)
+                            if (messageContent && messageContent.trim() !== '') {
+                                messagesContainer.append([
+                                    '<li class="other">',
+                                    messageContent,
+                                    '</li>'
+                                ].join(''));
 
-                            // Scroll to bottom again
-                            messagesContainer.finish().animate({
-                                scrollTop: messagesContainer.prop("scrollHeight")
-                            }, 250);
+                                // Scroll to bottom again
+                                messagesContainer.finish().animate({
+                                    scrollTop: messagesContainer.prop("scrollHeight")
+                                }, 250);
+                            }
                         } else {
                             // Keep the loader active - don't hide it
                             // Just log the error to console instead of showing an error message
@@ -698,7 +720,7 @@ function($, Ajax, Notification, Str, ApiPoller) {
                         }])[0].then(function(response) {
                             console.log('API response received:', response);
                             try {
-                                // Check if we have a successful response with a message
+                                // Check if we have a successful response
                                 if (response.status) {
                                     // Hide the loader since we have a valid response
                                     hideMessageLoader();
@@ -722,7 +744,8 @@ function($, Ajax, Notification, Str, ApiPoller) {
                                                     console.log('Updated media URL:', mediaUrl);
                                                 }
 
-                                                messageContent += '<div class="media-container"><img src="' + mediaUrl + '" alt="' + strings.mediaAlt + '" class="chat-media" onerror="console.error(\'Failed to load image: ' + mediaUrl + '\')"></div>';
+                                                // Add media element (video or image based on file type)
+                                                messageContent += getMediaHtml(mediaUrl);
                                             } else {
                                                 console.log('No media in response or media is empty');
                                             }
@@ -733,16 +756,19 @@ function($, Ajax, Notification, Str, ApiPoller) {
                                         console.log('No response.data available');
                                     }
 
-                                    messagesContainer.append([
-                                        '<li class="other">',
-                                        messageContent,
-                                        '</li>'
-                                    ].join(''));
+                                    // Only append if messageContent is not empty (has text or media)
+                                    if (messageContent && messageContent.trim() !== '') {
+                                        messagesContainer.append([
+                                            '<li class="other">',
+                                            messageContent,
+                                            '</li>'
+                                        ].join(''));
 
-                                    // Scroll to bottom again
-                                    messagesContainer.finish().animate({
-                                        scrollTop: messagesContainer.prop("scrollHeight")
-                                    }, 250);
+                                        // Scroll to bottom again
+                                        messagesContainer.finish().animate({
+                                            scrollTop: messagesContainer.prop("scrollHeight")
+                                        }, 250);
+                                    }
                                 } else {
                                     // Keep the loader active - don't hide it
                                     // Just log the error to console instead of showing an error message

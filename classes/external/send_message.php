@@ -171,7 +171,7 @@ class send_message extends external_api
         // Prepare data with the required API format - use exact field names from curl example
         $requestdata = [
             'group_id' => intval(get_config('local_eflow_aitutor', 'group_id') ?: 2),
-            'text' => !empty($params['message']) ? strval($params['message']) : "data",
+            'text' => (isset($params['message']) && $params['message'] !== '') ? strval($params['message']) : "",
             'date_sent' => $currentdate,
             'moodle_course_id' => (int)$params['courseid'],
             'moodle_activity_id' => $activity_id,
