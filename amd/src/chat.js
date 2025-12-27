@@ -609,9 +609,6 @@ function($, Ajax, Notification, Str, ApiPoller) {
                     try {
                         // Check if we have a successful response
                         if (response.status) {
-                            // Hide the loader since we have a valid response
-                            hideMessageLoader();
-
                             // Display AI response
                             var messagesContainer = element.find('.messages');
                             var messageContent = response.message;
@@ -643,8 +640,10 @@ function($, Ajax, Notification, Str, ApiPoller) {
                                 console.log('No response.data available');
                             }
 
-                            // Only append if messageContent is not empty (has text or media)
+                            // Only append and hide loader if messageContent is not empty (has text or media)
                             if (messageContent && messageContent.trim() !== '') {
+                                hideMessageLoader();
+
                                 messagesContainer.append([
                                     '<li class="other">',
                                     messageContent,
@@ -741,9 +740,6 @@ function($, Ajax, Notification, Str, ApiPoller) {
                             try {
                                 // Check if we have a successful response
                                 if (response.status) {
-                                    // Hide the loader since we have a valid response
-                                    hideMessageLoader();
-
                                     // Display AI response
                                     var messagesContainer = element.find('.messages');
                                     var messageContent = response.message;
@@ -775,8 +771,10 @@ function($, Ajax, Notification, Str, ApiPoller) {
                                         console.log('No response.data available');
                                     }
 
-                                    // Only append if messageContent is not empty (has text or media)
+                                    // Only append and hide loader if messageContent is not empty (has text or media)
                                     if (messageContent && messageContent.trim() !== '') {
+                                        hideMessageLoader();
+
                                         messagesContainer.append([
                                             '<li class="other">',
                                             messageContent,
