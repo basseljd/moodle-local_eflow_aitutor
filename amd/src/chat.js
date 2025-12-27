@@ -359,6 +359,11 @@ function($, Ajax, Notification, Str, ApiPoller) {
 
                 // Add each response to the chat
                 responses.forEach(function(response) {
+                    // Skip if message already exists in DOM (external API ignores last_id filter)
+                    if (messagesContainer.find('[id="' + response.id + '"]').length > 0) {
+                        return;
+                    }
+
                     // Check if it's a user message or bot message
                     var messageClass = response.is_user ? 'self' : 'other';
                     var messageContent = response.message;
