@@ -16,6 +16,14 @@ This plugin integrates an AI tutoring system into Moodle, providing real-time as
 2. Visit Site Administration > Notifications to complete the installation
 3. Configure the plugin in Site Administration > Plugins > Local plugins > eFlow Ai Tutor
 
+## Getting API Credentials
+
+To obtain your API credentials:
+
+1. Visit [https://eflow.ai/](https://eflow.ai/)
+2. Click on **"Book a Demo"**
+3. The eFlow support team will contact you and provide your API credentials
+
 ## Configuration
 
 1. Enable the plugin
@@ -35,6 +43,7 @@ Polling is automatically paused when the chat is closed to conserve resources.
 ### Default Parameters
 
 The API polling includes these default hardcoded parameters:
+
 - `group_id`: 2
 - `course_id`: 298
 - `flag`: with_option
@@ -61,11 +70,13 @@ When iframe mode is enabled, the plugin can display external content in an ifram
 - `moodle_activity_id`: The current activity's ID (if available)
 
 For example, if you set the iframe URL to:
+
 ```
 https://learn.eflow.app/embed/eL990000316938e/moodle_user_id/moodle_course_id/moodle_activity_id/app
 ```
 
 The plugin will automatically replace the placeholders with actual values:
+
 ```
 https://learn.eflow.app/embed/eL990000316938e/42/123/456/app
 ```
