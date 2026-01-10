@@ -58,11 +58,12 @@ class hook_callbacks {
             '0' => get_string('disabled', 'local_eflow_aitutor'),
             '1' => get_string('enabled', 'local_eflow_aitutor'),
         ]);
-        $default = get_config('local_eflow_aitutor', "eflow_aitutor-$COURSE->id");
-        if ($default === false) {
-            $mform->setDefault('eflow_aitutor_status', '1');
+        global $DB;
+        $record = $DB->get_record('local_eflow_aitutor_course', ['courseid' => $COURSE->id]);
+        if ($record) {
+            $mform->setDefault('eflow_aitutor_status', $record->enabled);
         } else {
-            $mform->setDefault('eflow_aitutor_status', $default);
+            $mform->setDefault('eflow_aitutor_status', '1');
         }
     }
 
@@ -72,10 +73,26 @@ class hook_callbacks {
      * @param after_form_submission $hook The hook instance containing the form submission data.
      */
     public static function after_form_submission(after_form_submission $hook) {
+        global $DB;
+
         $courseid = $hook->get_data()->id;
-        $status = $hook->get_data()->eflow_aitutor_status ?? false;
-        $name = "eflow_aitutor-$courseid";
-        set_config($name, $status, 'local_eflow_aitutor');
+        $status = $hook->get_data()->eflow_aitutor_status ?? 1;
+        $now = time();
+
+        $existing = $DB->get_record('local_eflow_aitutor_course', ['courseid' => $courseid]);
+
+        if ($existing) {
+            $existing->enabled = $status;
+            $existing->timemodified = $now;
+            $DB->update_record('local_eflow_aitutor_course', $existing);
+        } else {
+            $record = new \stdClass();
+            $record->courseid = $courseid;
+            $record->enabled = $status;
+            $record->timecreated = $now;
+            $record->timemodified = $now;
+            $DB->insert_record('local_eflow_aitutor_course', $record);
+        }
     }
 
     /**
@@ -99,10 +116,11 @@ class hook_callbacks {
 
         // Check for course-specific settings.
         if ($COURSE->id && $COURSE->id > 1) {
-            $courseenabled = get_config('local_eflow_aitutor', "eflow_aitutor-{$COURSE->id}");
+            global $DB;
+            $courserecord = $DB->get_record('local_eflow_aitutor_course', ['courseid' => $COURSE->id]);
 
             // If course setting exists and it's disabled, don't include the CSS.
-            if (isset($courseenabled) && $courseenabled == '0') {
+            if ($courserecord && $courserecord->enabled == 0) {
                 return;
             }
         }
@@ -165,10 +183,11 @@ class hook_callbacks {
 
         // Check for course-specific settings.
         if ($COURSE->id && $COURSE->id > 1) {
-            $courseenabled = get_config('local_eflow_aitutor', "eflow_aitutor-{$COURSE->id}");
+            global $DB;
+            $courserecord = $DB->get_record('local_eflow_aitutor_course', ['courseid' => $COURSE->id]);
 
             // If course setting exists and it's disabled, don't show the chat.
-            if (isset($courseenabled) && $courseenabled == '0') {
+            if ($courserecord && $courserecord->enabled == 0) {
                 return;
             }
         }
