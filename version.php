@@ -18,14 +18,14 @@
  * Version information for the eFlow Ai Tutor plugin.
  *
  * @package    local_eflow_aitutor
- * @copyright  2025 Nawaz sharif<shasharif02@gmail.com>
+ * @copyright  2025 Nawaz Sharif <shasharif02@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->version = 2025122701;
-$plugin->requires = 2022112800; // Requires Moodle 4.1 LTS
+$plugin->requires = 2022112800;
 $plugin->component = 'local_eflow_aitutor';
 $plugin->release = '1.2.0 (Marketplace submission)';
 $plugin->maturity = MATURITY_STABLE;

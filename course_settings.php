@@ -18,7 +18,7 @@
  * Course settings page for the eFlow AI Tutor plugin.
  *
  * @package    local_eflow_aitutor
- * @copyright  2025 Nawaz sharif<shasharif02@gmail.com>
+ * @copyright  2025 Nawaz Sharif <shasharif02@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -26,10 +26,10 @@ require_once('../../config.php');
 require_once($CFG->dirroot . '/local/eflow_aitutor/lib.php');
 require_once($CFG->dirroot . '/local/eflow_aitutor/course_settings_form.php');
 
-$id = required_param('id', PARAM_INT); // Course ID.
+$id = required_param('id', PARAM_INT);
 
 // Ensure the course exists.
-$course = $DB->get_record('course', array('id' => $id), '*', MUST_EXIST);
+$course = $DB->get_record('course', ['id' => $id], '*', MUST_EXIST);
 $context = context_course::instance($course->id);
 
 // Check capabilities.
@@ -37,7 +37,7 @@ require_login($course);
 require_capability('local/eflow_aitutor:manage', $context);
 
 // Set up page.
-$PAGE->set_url(new moodle_url('/local/eflow_aitutor/course_settings.php', array('id' => $id)));
+$PAGE->set_url(new moodle_url('/local/eflow_aitutor/course_settings.php', ['id' => $id]));
 $PAGE->set_pagelayout('admin');
 $PAGE->set_title(get_string('eflow_aitutorsettings', 'local_eflow_aitutor'));
 $PAGE->set_heading(format_string($course->fullname));
@@ -47,18 +47,22 @@ $PAGE->navbar->add(get_string('eflow_aitutorsettings', 'local_eflow_aitutor'));
 $settings = local_eflow_aitutor_get_course_settings($course);
 
 // Create form.
-$form = new local_eflow_aitutor_course_settings_form(null, array('settings' => $settings));
+$form = new local_eflow_aitutor_course_settings_form(null, ['settings' => $settings]);
 
 // Form processing and displaying.
 if ($form->is_cancelled()) {
     // Cancel button was pressed.
-    redirect(new moodle_url('/course/view.php', array('id' => $id)));
+    redirect(new moodle_url('/course/view.php', ['id' => $id]));
 } else if ($data = $form->get_data()) {
     // Form was submitted.
-    $data->courseid = $id; // Add courseid for the settings save function
+    $data->courseid = $id;
     local_eflow_aitutor_save_course_settings($data);
-    redirect(new moodle_url('/course/view.php', array('id' => $id)),
-        get_string('settingssaved', 'local_eflow_aitutor'), null, \core\output\notification::NOTIFY_SUCCESS);
+    redirect(
+        new moodle_url('/course/view.php', ['id' => $id]),
+        get_string('settingssaved', 'local_eflow_aitutor'),
+        null,
+        \core\output\notification::NOTIFY_SUCCESS
+    );
 } else {
     // Display the form.
     echo $OUTPUT->header();

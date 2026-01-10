@@ -42,9 +42,10 @@
     * bodybgcolor - Chat body background color
     * headerfontcolor - Header font color
     * bodyfontcolor - Chat body font color
-    * iframe_enabled - Whether iframe mode is enabled
-    * iframe_url - URL to load in the iframe
-    * userProfileImageUrl - URL to the user's profile image
+    * iframeenabled - Whether iframe mode is enabled
+    * iframeurl - URL to load in the iframe
+    * aiavatarurl - URL to the AI avatar image
+    * userprofileimageurl - URL to the user's profile image
 }}
 <div class="floating-chat" style="
     {{#buttoncolor}}background: {{buttoncolor}};{{/buttoncolor}}
@@ -75,7 +76,7 @@
             display: flex;
             align-items: center;
         ">
-            <div class="ai-avatar" style="background-image: url({{aiAvatarUrl}});"></div>
+            <div class="ai-avatar" style="background-image: url({{aiavatarurl}});"></div>
             <span class="title">
                 {{chattitle}}
             </span>
@@ -84,13 +85,13 @@
             </button>
         </div>
 
-        {{#iframe_enabled}}
+        {{#iframeenabled}}
         <div class="iframe-container">
-            <iframe src="{{iframe_url}}"></iframe>
+            <iframe src="{{iframeurl}}"></iframe>
         </div>
-        {{/iframe_enabled}}
+        {{/iframeenabled}}
 
-        {{^iframe_enabled}}
+        {{^iframeenabled}}
         <!-- Loader for initial chat history loading -->
         <div class="loader-container">
             <div class="loader"></div>
@@ -145,6 +146,6 @@
                 <div class="spinner"></div>
             </div>
         </div>
-        {{/iframe_enabled}}
+        {{/iframeenabled}}
     </div>
 </div>

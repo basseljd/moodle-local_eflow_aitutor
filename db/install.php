@@ -15,67 +15,63 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Installation script for local_eflow_aitutor
+ * Installation script for local_eflow_aitutor.
  *
  * @package    local_eflow_aitutor
- * @copyright  2025 Nawaz sharif<shasharif02@gmail.com>
+ * @copyright  2025 Nawaz Sharif <shasharif02@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 /**
- * Main installation function for the plugin
+ * Main installation function for the plugin.
  */
 function xmldb_local_eflow_aitutor_install() {
-    global $DB, $CFG;
-
-    // Enable web services
+    // Enable web services.
     local_eflow_aitutor_enable_webservice();
 
-    // Enable REST protocol
+    // Enable REST protocol.
     local_eflow_aitutor_enable_webservice_protocol('rest');
 
-    // Create external service for eFlow Ai Tutor
+    // Create external service for eFlow Ai Tutor.
     local_eflow_aitutor_create_service();
 }
 
 /**
- * Enable web services in Moodle
+ * Enable web services in Moodle.
  */
 function local_eflow_aitutor_enable_webservice() {
     set_config('enablewebservices', 1);
 }
 
 /**
- * Enable a specific web service protocol
+ * Enable a specific web service protocol.
  *
- * @param string $protocol The protocol to enable ('rest', 'soap', etc.)
+ * @param string $protocol The protocol to enable ('rest', 'soap', etc.).
  */
 function local_eflow_aitutor_enable_webservice_protocol($protocol) {
-    global $DB;
-
-    // Check if the protocol is already enabled
+    // Check if the protocol is already enabled.
     $enabled = get_config('core', 'webserviceprotocols');
-    $protocols = empty($enabled) ? array() : explode(',', $enabled);
+    $protocols = empty($enabled) ? [] : explode(',', $enabled);
 
     if (!in_array($protocol, $protocols)) {
         $protocols[] = $protocol;
         set_config('webserviceprotocols', implode(',', $protocols));
     }
 
-    // Enable the specific protocol
-    $name = 'webservice'.$protocol.'enabled';
+    // Enable the specific protocol.
+    $name = 'webservice' . $protocol . 'enabled';
     set_config($name, 1);
 }
 
 /**
- * Create the external service for eFlow Ai Tutor
+ * Create the external service for eFlow Ai Tutor.
  */
 function local_eflow_aitutor_create_service() {
-    global $DB, $CFG;
+    global $DB;
 
-    // Create a custom service for eFlow Ai Tutor if it doesn't exist
+    // Create a custom service for eFlow Ai Tutor if it doesn't exist.
     $servicename = 'eFlow Ai Tutor';
-    $service = $DB->get_record('external_services', array('name' => $servicename));
+    $service = $DB->get_record('external_services', ['name' => $servicename]);
 
     if (empty($service)) {
         $service = new stdClass();
@@ -90,8 +86,8 @@ function local_eflow_aitutor_create_service() {
 
         $service->id = $DB->insert_record('external_services', $service);
 
-        // Add the send_message function to the service
-        $function = $DB->get_record('external_functions', array('name' => 'local_eflow_aitutor_send_message'));
+        // Add the send_message function to the service.
+        $function = $DB->get_record('external_functions', ['name' => 'local_eflow_aitutor_send_message']);
         if (!empty($function)) {
             $servicefunction = new stdClass();
             $servicefunction->externalserviceid = $service->id;
@@ -100,14 +96,14 @@ function local_eflow_aitutor_create_service() {
             $DB->insert_record('external_services_functions', $servicefunction);
         }
 
-        // Add additional functions as needed
+        // Add additional functions as needed.
         $additionalfunctions = [
             'core_course_get_contents',
-            'core_user_get_course_user_profiles'
+            'core_user_get_course_user_profiles',
         ];
 
         foreach ($additionalfunctions as $functionname) {
-            $function = $DB->get_record('external_functions', array('name' => $functionname));
+            $function = $DB->get_record('external_functions', ['name' => $functionname]);
             if (!empty($function)) {
                 $servicefunction = new stdClass();
                 $servicefunction->externalserviceid = $service->id;

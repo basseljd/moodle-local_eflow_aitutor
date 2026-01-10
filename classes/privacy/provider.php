@@ -18,13 +18,11 @@
  * Privacy implementation for the eFlow AI Tutor plugin.
  *
  * @package    local_eflow_aitutor
- * @copyright  2025 Nawaz sharif<shasharif02@gmail.com>
+ * @copyright  2025 Nawaz Sharif <shasharif02@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 namespace local_eflow_aitutor\privacy;
-
-defined('MOODLE_INTERNAL') || die();
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
@@ -40,14 +38,10 @@ use core_privacy\local\request\plugin\provider as plugin_provider;
  * Privacy provider for the eFlow AI Tutor plugin.
  *
  * @package    local_eflow_aitutor
- * @copyright  2025 Nawaz sharif<shasharif02@gmail.com>
+ * @copyright  2025 Nawaz Sharif <shasharif02@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements
-    metadata_provider,
-    plugin_provider,
-    core_userlist_provider {
-
+class provider implements core_userlist_provider, metadata_provider, plugin_provider {
     /**
      * Returns metadata about this plugin's privacy practices.
      *
@@ -64,7 +58,7 @@ class provider implements
                 'message' => 'privacy:metadata:eflow_api:message',
                 'activity_id' => 'privacy:metadata:eflow_api:activity_id',
                 'timestamp' => 'privacy:metadata:eflow_api:timestamp',
-                'fullname' => 'privacy:metadata:eflow_api:fullname'
+                'fullname' => 'privacy:metadata:eflow_api:fullname',
             ],
             'privacy:metadata:eflow_api'
         );

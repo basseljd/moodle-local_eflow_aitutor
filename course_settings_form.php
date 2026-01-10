@@ -30,7 +30,6 @@ require_once($CFG->libdir . '/formslib.php');
  * Form for course settings.
  */
 class local_eflow_aitutor_course_settings_form extends moodleform {
-
     /**
      * Form definition.
      */
@@ -46,13 +45,21 @@ class local_eflow_aitutor_course_settings_form extends moodleform {
         // Get global enabled status.
         $globalenabled = get_config('local_eflow_aitutor', 'enabled');
         if (empty($globalenabled)) {
-            $mform->addElement('static', 'globaldisabled', '',
-                get_string('globaldisabled', 'local_eflow_aitutor'));
+            $mform->addElement(
+                'static',
+                'globaldisabled',
+                '',
+                get_string('globaldisabled', 'local_eflow_aitutor')
+            );
         }
 
         // Enable/Disable the eFlow AI Tutor for this course.
-        $mform->addElement('advcheckbox', 'enabled', get_string('enableforcourse', 'local_eflow_aitutor'),
-            get_string('enableforcourse_desc', 'local_eflow_aitutor'));
+        $mform->addElement(
+            'advcheckbox',
+            'enabled',
+            get_string('enableforcourse', 'local_eflow_aitutor'),
+            get_string('enableforcourse_desc', 'local_eflow_aitutor')
+        );
         $mform->setDefault('enabled', $settings->enabled);
         $mform->addHelpButton('enabled', 'enableforcourse', 'local_eflow_aitutor');
 

@@ -32,16 +32,16 @@ $capabilities = [
             'student' => CAP_ALLOW,
             'teacher' => CAP_ALLOW,
             'editingteacher' => CAP_ALLOW,
-            'manager' => CAP_ALLOW
+            'manager' => CAP_ALLOW,
         ],
-        'riskbitmask' => RISK_PERSONAL
+        'riskbitmask' => RISK_PERSONAL,
     ],
     'local/eflow_aitutor:manage' => [
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [
-            'manager' => CAP_ALLOW
+            'manager' => CAP_ALLOW,
         ],
-        'riskbitmask' => RISK_CONFIG
-    ]
+        'riskbitmask' => RISK_CONFIG,
+    ],
 ];

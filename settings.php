@@ -18,7 +18,7 @@
  * Settings for the eflow_aitutor plugin.
  *
  * @package    local_eflow_aitutor
- * @copyright  2025 Nawaz sharif<shasharif02@gmail.com>
+ * @copyright  2025 Nawaz Sharif <shasharif02@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 if ($hassiteconfig) {
     $settings = new admin_settingpage('local_eflow_aitutor', get_string('pluginname', 'local_eflow_aitutor'));
 
-    // Enable/Disable the AI Tutor
+    // Enable or disable the AI Tutor.
     $settings->add(new admin_setting_configcheckbox(
         'local_eflow_aitutor/enabled',
         get_string('enabled', 'local_eflow_aitutor'),
@@ -35,7 +35,7 @@ if ($hassiteconfig) {
         1
     ));
 
-    // API URL for webhook
+    // API URL for webhook.
     $settings->add(new admin_setting_configtext(
         'local_eflow_aitutor/apiurl',
         get_string('apiurl', 'local_eflow_aitutor'),
@@ -44,7 +44,7 @@ if ($hassiteconfig) {
         PARAM_URL
     ));
 
-    // Chat title
+    // Chat title.
     $settings->add(new admin_setting_configtext(
         'local_eflow_aitutor/chattitle',
         get_string('chattitle', 'local_eflow_aitutor'),
@@ -53,21 +53,21 @@ if ($hassiteconfig) {
         PARAM_TEXT
     ));
 
-    // Button color
+    // Button color.
     $settings->add(new admin_setting_configcolourpicker(
         'local_eflow_aitutor/buttoncolor',
         get_string('buttoncolor', 'local_eflow_aitutor'),
         get_string('buttoncolor_desc', 'local_eflow_aitutor'),
-        '#199393' // Default color matches the sample CSS
+        '#199393'
     ));
 
-    // Button position
-    $positionoptions = array(
+    // Button position.
+    $positionoptions = [
         'bottom-right' => get_string('bottomright', 'local_eflow_aitutor'),
         'bottom-left' => get_string('bottomleft', 'local_eflow_aitutor'),
         'top-right' => get_string('topright', 'local_eflow_aitutor'),
-        'top-left' => get_string('topleft', 'local_eflow_aitutor')
-    );
+        'top-left' => get_string('topleft', 'local_eflow_aitutor'),
+    ];
     $settings->add(new admin_setting_configselect(
         'local_eflow_aitutor/buttonposition',
         get_string('buttonposition', 'local_eflow_aitutor'),
@@ -76,7 +76,7 @@ if ($hassiteconfig) {
         $positionoptions
     ));
 
-    // Button size
+    // Button size.
     $settings->add(new admin_setting_configtext(
         'local_eflow_aitutor/buttonsize',
         get_string('buttonsize', 'local_eflow_aitutor'),
@@ -85,7 +85,7 @@ if ($hassiteconfig) {
         PARAM_INT
     ));
 
-    // Chat window width
+    // Chat window width.
     $settings->add(new admin_setting_configtext(
         'local_eflow_aitutor/chatwidth',
         get_string('chatwidth', 'local_eflow_aitutor'),
@@ -94,7 +94,7 @@ if ($hassiteconfig) {
         PARAM_INT
     ));
 
-    // Chat window height
+    // Chat window height.
     $settings->add(new admin_setting_configtext(
         'local_eflow_aitutor/chatheight',
         get_string('chatheight', 'local_eflow_aitutor'),
@@ -103,66 +103,66 @@ if ($hassiteconfig) {
         PARAM_INT
     ));
 
-    // Custom logo URL
+    // Custom logo URL.
     $settings->add(new admin_setting_configstoredfile(
         'local_eflow_aitutor/logo',
         get_string('logo', 'local_eflow_aitutor'),
         get_string('logo_desc', 'local_eflow_aitutor'),
         'logo',
         0,
-        array('maxfiles' => 1, 'accepted_types' => array('.png', '.jpg', '.gif', '.svg'))
+        ['maxfiles' => 1, 'accepted_types' => ['.png', '.jpg', '.gif', '.svg']]
     ));
 
-    // AI Profile Picture
+    // AI Profile Picture.
     $settings->add(new admin_setting_configstoredfile(
         'local_eflow_aitutor/ai_avatar',
         get_string('ai_avatar', 'local_eflow_aitutor'),
         get_string('ai_avatar_desc', 'local_eflow_aitutor'),
         'ai_avatar',
         0,
-        array('maxfiles' => 1, 'accepted_types' => array('.png', '.jpg', '.gif', '.svg'))
+        ['maxfiles' => 1, 'accepted_types' => ['.png', '.jpg', '.gif', '.svg']]
     ));
 
-    // Header background color
+    // Header background color.
     $settings->add(new admin_setting_configcolourpicker(
         'local_eflow_aitutor/headerbgcolor',
         get_string('headerbgcolor', 'local_eflow_aitutor'),
         get_string('headerbgcolor_desc', 'local_eflow_aitutor'),
-        '#183850' // Default color from the gradient
+        '#183850'
     ));
 
-    // Body background color
+    // Body background color.
     $settings->add(new admin_setting_configcolourpicker(
         'local_eflow_aitutor/bodybgcolor',
         get_string('bodybgcolor', 'local_eflow_aitutor'),
         get_string('bodybgcolor_desc', 'local_eflow_aitutor'),
-        '#cde6fa' // Default color from the gradient
+        '#cde6fa'
     ));
 
-    // Header font color
+    // Header font color.
     $settings->add(new admin_setting_configcolourpicker(
         'local_eflow_aitutor/headerfontcolor',
         get_string('headerfontcolor', 'local_eflow_aitutor'),
         get_string('headerfontcolor_desc', 'local_eflow_aitutor'),
-        '#FFFFFF' // Default white
+        '#FFFFFF'
     ));
 
-    // Body font color
+    // Body font color.
     $settings->add(new admin_setting_configcolourpicker(
         'local_eflow_aitutor/bodyfontcolor',
         get_string('bodyfontcolor', 'local_eflow_aitutor'),
         get_string('bodyfontcolor_desc', 'local_eflow_aitutor'),
-        '#0EC879' // Default message color
+        '#0EC879'
     ));
 
-    // Iframe settings
+    // Iframe settings.
     $settings->add(new admin_setting_heading(
         'local_eflow_aitutor/iframeheading',
         get_string('iframe_enabled', 'local_eflow_aitutor'),
         ''
     ));
 
-    // Enable/Disable iframe mode
+    // Enable or disable iframe mode.
     $settings->add(new admin_setting_configcheckbox(
         'local_eflow_aitutor/iframe_enabled',
         get_string('iframe_enabled', 'local_eflow_aitutor'),
@@ -170,24 +170,26 @@ if ($hassiteconfig) {
         0
     ));
 
-    // Iframe URL
+    // Iframe URL.
+    $iframedesc = get_string('iframe_url_desc', 'local_eflow_aitutor') . ' ';
+    $iframedesc .= 'You can use placeholders such as "moodle_user_id", "moodle_course_id", ';
+    $iframedesc .= 'and "moodle_activity_id" in the URL, which will be automatically replaced with the actual Moodle values.';
     $settings->add(new admin_setting_configtext(
         'local_eflow_aitutor/iframe_url',
         get_string('iframe_url', 'local_eflow_aitutor'),
-        get_string('iframe_url_desc', 'local_eflow_aitutor') . ' ' .
-        'You can use placeholders such as "moodle_user_id", "moodle_course_id", and "moodle_activity_id" in the URL, which will be automatically replaced with the actual Moodle values.',
+        $iframedesc,
         '',
         PARAM_URL
     ));
 
-    // API settings header
+    // API settings header.
     $settings->add(new admin_setting_heading(
         'local_eflow_aitutor/apiheading',
         get_string('apiheading', 'local_eflow_aitutor'),
         get_string('apiheading_desc', 'local_eflow_aitutor')
     ));
 
-    // API Username for eflow.app
+    // API Username for eflow.app.
     $settings->add(new admin_setting_configtext(
         'local_eflow_aitutor/api_username',
         get_string('api_username', 'local_eflow_aitutor'),
@@ -196,7 +198,7 @@ if ($hassiteconfig) {
         PARAM_TEXT
     ));
 
-    // API Password for eflow.app
+    // API Password for eflow.app.
     $settings->add(new admin_setting_configpasswordunmask(
         'local_eflow_aitutor/api_password',
         get_string('api_password', 'local_eflow_aitutor'),
@@ -204,7 +206,7 @@ if ($hassiteconfig) {
         ''
     ));
 
-    // Group ID for messages
+    // Group ID for messages.
     $settings->add(new admin_setting_configtext(
         'local_eflow_aitutor/group_id',
         get_string('group_id', 'local_eflow_aitutor'),
@@ -212,15 +214,6 @@ if ($hassiteconfig) {
         '2',
         PARAM_INT
     ));
-
-    // Course ID for API
-    // $settings->add(new admin_setting_configtext(
-    //     'local_eflow_aitutor/course_id',
-    //     get_string('course_id', 'local_eflow_aitutor'),
-    //     get_string('course_id_desc', 'local_eflow_aitutor'),
-    //     '298',
-    //     PARAM_INT
-    // ));
 
     $ADMIN->add('localplugins', $settings);
 }

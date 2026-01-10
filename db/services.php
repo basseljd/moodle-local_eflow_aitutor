@@ -48,7 +48,7 @@ $services = [
         'functions' => [
             'local_eflow_aitutor_send_message',
             'local_eflow_aitutor_check_responses',
-            'core_enrol_get_users_courses'
+            'core_enrol_get_users_courses',
         ],
         'restrictedusers' => 0,
         'enabled' => 1,

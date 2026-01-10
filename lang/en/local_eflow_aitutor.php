@@ -18,7 +18,7 @@
  * Language strings for the eflow_aitutor plugin.
  *
  * @package    local_eflow_aitutor
- * @copyright  2025 Nawaz sharif<shasharif02@gmail.com>
+ * @copyright  2025 Nawaz Sharif <shasharif02@gmail.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -77,11 +77,11 @@ $string['chatheight_desc'] = 'The height of the chat window in pixels.';
 $string['logo'] = 'Custom Logo';
 $string['logo_desc'] = 'Upload a custom logo for the chat button. If not provided, a default icon will be used.';
 
-// AI Avatar setting
+// AI Avatar setting.
 $string['ai_avatar'] = 'AI Profile Picture';
 $string['ai_avatar_desc'] = 'Upload a custom profile picture for the AI in chat messages. If not provided, a default avatar will be used.';
 
-// New color customization settings
+// New color customization settings.
 $string['headerbgcolor'] = 'Header Background Color';
 $string['headerbgcolor_desc'] = 'The background color of the chat header.';
 $string['bodybgcolor'] = 'Chat Background Color';
@@ -91,7 +91,7 @@ $string['headerfontcolor_desc'] = 'The color of the text in the chat header.';
 $string['bodyfontcolor'] = 'Chat Font Color';
 $string['bodyfontcolor_desc'] = 'The color of the text in the chat messages.';
 
-// API integration settings
+// API integration settings.
 $string['apiheading'] = 'eFlow API Integration';
 $string['apiheading_desc'] = 'Settings for integrating with the eFlow API.';
 $string['api_username'] = 'API Username';
@@ -103,13 +103,13 @@ $string['group_id_desc'] = 'The ID of the group to send messages to in eFlow.';
 $string['course_id'] = 'Course ID';
 $string['course_id_desc'] = 'The ID of the course in eFlow API (default is 298).';
 
-// Iframe settings
+// Iframe settings.
 $string['iframe_enabled'] = 'Enable Iframe Mode';
 $string['iframe_enabled_desc'] = 'When enabled, the chat will load content from an external iframe URL instead of using the built-in chat interface.';
 $string['iframe_url'] = 'Iframe URL';
 $string['iframe_url_desc'] = 'The URL to load in the iframe when iframe mode is enabled. You can include placeholders like "moodle_user_id", "moodle_course_id", and "moodle_activity_id" which will be replaced with the actual values.';
 
-// Float option settings
+// Float option settings.
 $string['float_option_heading'] = 'Float Option Settings';
 $string['float_option_heading_desc'] = 'Configure settings related to the float option API parameter.';
 $string['default_float_option'] = 'Default Float Option';
@@ -122,11 +122,11 @@ $string['float_custom_height'] = 'Custom Height';
 $string['float_custom_height_desc'] = 'Height of the eFlow AI Tutor in pixels when using custom dimensions.';
 $string['float_option_disabled'] = 'Disabled';
 
-// API error messages
+// API error messages.
 $string['apicredentialsnotset'] = 'API credentials are not configured. Please set the username and password in the plugin settings.';
 $string['apiauthfailed'] = 'Authentication with the API failed. Please check your credentials.';
 
-// Image upload error messages
+// Image upload error messages.
 $string['invalidfiletype'] = 'Invalid file type. Only JPEG, PNG, and GIF images are allowed.';
 $string['invalidfilecontents'] = 'Invalid file contents. The file could not be decoded.';
 $string['cannotwritefile'] = 'Could not write file to temporary directory.';
@@ -134,7 +134,7 @@ $string['apiurlnotset'] = 'API URL is not configured.';
 $string['apicredentialsnotset'] = 'API credentials are not configured.';
 $string['apiauthfailed'] = 'Failed to authenticate with the API.';
 
-// Chat interface strings
+// Chat interface strings.
 $string['chat_welcome_message'] = 'Hello! I\'m your AI tutor assistant. How can I help you with this course?';
 $string['chat_close'] = 'Close';
 $string['chat_send'] = 'Send';
