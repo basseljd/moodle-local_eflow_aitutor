@@ -176,12 +176,19 @@ function local_eflow_aitutor_before_footer() {
         $floatoption = 'with_option';
     }
 
+    // Get the group_id from settings.
+    $groupid = get_config('local_eflow_aitutor', 'group_id');
+    if (empty($groupid)) {
+        $groupid = 2; // Default fallback.
+    }
+
     // Initialize chat with the float option parameter.
     $PAGE->requires->js_call_amd('local_eflow_aitutor/chat', 'init', [
         [
             'courseId' => $COURSE->id,
             'userId' => $USER->id,
             'floatOption' => $floatoption,
+            'groupId' => (int) $groupid,
         ],
     ]);
 }

@@ -40,16 +40,6 @@ The plugin automatically polls the eFlow API every 30 seconds to check for new r
 
 Polling is automatically paused when the chat is closed to conserve resources.
 
-### Default Parameters
-
-The API polling includes these default hardcoded parameters:
-
-- `group_id`: 2
-- `course_id`: 298
-- `flag`: with_option
-
-These values will be used for all API calls. In future versions, these will be made configurable.
-
 ## Technical Details
 
 ### API Integration

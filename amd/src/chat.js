@@ -73,6 +73,7 @@ function($, Ajax, Notification, Str, ApiPoller) {
             poller = new ApiPoller({
                 courseId: params.courseId,
                 userId: params.userId,
+                groupId: params.groupId,
                 interval: 30000, // 30 seconds
                 onNewResponse: handleNewResponses,
                 floatOption: floatOption

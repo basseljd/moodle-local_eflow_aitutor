@@ -34,6 +34,7 @@ export default class ApiPoller {
      * @param {Object} config Configuration options
      * @param {Number} config.courseId The course ID
      * @param {Number} config.userId The user ID
+     * @param {Number} config.groupId The group ID from site settings (default: 2)
      * @param {Function} config.onNewResponse Callback for when a new response is received
      * @param {Number} config.interval Polling interval in milliseconds (default: 30000)
      * @param {String} config.floatOption Whether to use with_option or without_option (default: with_option)
@@ -41,6 +42,7 @@ export default class ApiPoller {
     constructor(config) {
         this.courseId = config.courseId;
         this.userId = config.userId;
+        this.groupId = config.groupId || 2; // Default to 2 if not provided
         this.onNewResponse = config.onNewResponse;
         this.interval = config.interval || 30000; // Default 30 seconds
         this.floatOption = config.floatOption || 'with_option';
@@ -92,8 +94,8 @@ export default class ApiPoller {
                 courseid: this.courseId,
                 userid: this.userId,
                 lastresponseid: 0, // Start from beginning to get history
-                group_id: 2,
-                course_id: 298,
+                group_id: this.groupId,
+                course_id: this.courseId,
                 flag: this.floatOption
             }
         }]);
@@ -155,8 +157,8 @@ export default class ApiPoller {
                 courseid: this.courseId,
                 userid: this.userId,
                 lastresponseid: this.lastResponseId,
-                group_id: 2,
-                course_id: 298,
+                group_id: this.groupId,
+                course_id: this.courseId,
                 flag: this.floatOption
             }
         }]);
