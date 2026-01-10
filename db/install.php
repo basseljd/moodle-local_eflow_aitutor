@@ -29,19 +29,19 @@ function xmldb_local_eflow_aitutor_install() {
     global $DB, $CFG;
 
     // Enable web services
-    enable_webservice();
+    local_eflow_aitutor_enable_webservice();
 
     // Enable REST protocol
-    enable_webservice_protocol('rest');
+    local_eflow_aitutor_enable_webservice_protocol('rest');
 
     // Create external service for eFlow Ai Tutor
-    create_eflow_aitutor_service();
+    local_eflow_aitutor_create_service();
 }
 
 /**
  * Enable web services in Moodle
  */
-function enable_webservice() {
+function local_eflow_aitutor_enable_webservice() {
     set_config('enablewebservices', 1);
 }
 
@@ -50,7 +50,7 @@ function enable_webservice() {
  *
  * @param string $protocol The protocol to enable ('rest', 'soap', etc.)
  */
-function enable_webservice_protocol($protocol) {
+function local_eflow_aitutor_enable_webservice_protocol($protocol) {
     global $DB;
 
     // Check if the protocol is already enabled
@@ -70,7 +70,7 @@ function enable_webservice_protocol($protocol) {
 /**
  * Create the external service for eFlow Ai Tutor
  */
-function create_eflow_aitutor_service() {
+function local_eflow_aitutor_create_service() {
     global $DB, $CFG;
 
     // Create a custom service for eFlow Ai Tutor if it doesn't exist
