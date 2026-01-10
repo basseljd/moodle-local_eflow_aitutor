@@ -24,8 +24,8 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version = 2025122701;
+$plugin->version = 2026011001;
 $plugin->requires = 2022112800;
 $plugin->component = 'local_eflow_aitutor';
-$plugin->release = '1.2.0 (Marketplace submission)';
+$plugin->release = '1.3.0 (Backup/Restore API support)';
 $plugin->maturity = MATURITY_STABLE;

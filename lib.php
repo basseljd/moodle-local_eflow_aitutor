@@ -136,7 +136,7 @@ function local_eflow_aitutor_get_api_token($username, $password, $apibaseurl) {
  * Inject the floating chat into Moodle pages.
  */
 function local_eflow_aitutor_before_footer() {
-    global $PAGE, $USER, $COURSE;
+    global $DB, $PAGE, $USER, $COURSE;
 
     // Check if the plugin is enabled globally.
     $enabled = get_config('local_eflow_aitutor', 'enabled');
@@ -151,8 +151,8 @@ function local_eflow_aitutor_before_footer() {
     }
 
     // Check if the plugin is enabled for this course.
-    $courseenabled = get_config('local_eflow_aitutor', "eflow_aitutor-{$COURSE->id}");
-    if (isset($courseenabled) && $courseenabled === '0') {
+    $courserecord = $DB->get_record('local_eflow_aitutor_course', ['courseid' => $COURSE->id]);
+    if ($courserecord && $courserecord->enabled == 0) {
         return;
     }
 
@@ -193,12 +193,21 @@ function local_eflow_aitutor_before_footer() {
  * @return stdClass Settings object.
  */
 function local_eflow_aitutor_get_course_settings($course) {
+    global $DB;
+
     $settings = new stdClass();
     $settings->courseid = $course->id;
 
-    // Get the enabled status for this course.
-    $enabled = get_config('local_eflow_aitutor', "eflow_aitutor-{$course->id}");
-    $settings->enabled = isset($enabled) ? $enabled : 1;
+    // Get the enabled status from the database table.
+    $record = $DB->get_record('local_eflow_aitutor_course', ['courseid' => $course->id]);
+    if ($record) {
+        $settings->enabled = $record->enabled;
+        $settings->id = $record->id;
+    } else {
+        // Default to enabled if no record exists.
+        $settings->enabled = 1;
+        $settings->id = null;
+    }
 
     return $settings;
 }
@@ -210,8 +219,27 @@ function local_eflow_aitutor_get_course_settings($course) {
  * @return bool Success status.
  */
 function local_eflow_aitutor_save_course_settings($data) {
-    // Save the enabled status for this course.
-    set_config("eflow_aitutor-{$data->courseid}", $data->enabled, 'local_eflow_aitutor');
+    global $DB;
+
+    $now = time();
+
+    // Check if a record already exists.
+    $existing = $DB->get_record('local_eflow_aitutor_course', ['courseid' => $data->courseid]);
+
+    if ($existing) {
+        // Update existing record.
+        $existing->enabled = $data->enabled;
+        $existing->timemodified = $now;
+        $DB->update_record('local_eflow_aitutor_course', $existing);
+    } else {
+        // Insert new record.
+        $record = new stdClass();
+        $record->courseid = $data->courseid;
+        $record->enabled = $data->enabled;
+        $record->timecreated = $now;
+        $record->timemodified = $now;
+        $DB->insert_record('local_eflow_aitutor_course', $record);
+    }
 
     return true;
 }
